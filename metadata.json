@@ -1,0 +1,6 @@
+{
+  "name": "SecureAuth++ — C++ Authentication Module Showcase",
+  "description": "Project showcase for Development of a Secure User Authentication and Login Module Using C++, featuring interactive cryptographic pipeline simulation, modular C++17 source code, and cinematic hardware graphics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
