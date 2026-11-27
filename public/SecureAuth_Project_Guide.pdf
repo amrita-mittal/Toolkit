@@ -1,0 +1,207 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4712 >>
+stream
+q
+0.040 0.050 0.070 rg
+0.00 674.00 612.00 118.00 re f
+Q
+q
+0.960 0.620 0.040 rg
+0.00 671.00 612.00 3.00 re f
+Q
+BT /F2 8.5 Tf 0.960 0.650 0.140 rg 48.00 756.00 Td (PROJECT EXPLANATION & PRESENTATION GUIDE) Tj ET
+BT /F2 17.5 Tf 0.970 0.970 0.980 rg 48.00 732.00 Td (Secure User Authentication & Login Module Using C++) Tj ET
+BT /F1 10 Tf 0.760 0.790 0.840 rg 48.00 712.00 Td (How the website is built, the tools used, and simple points to explain to your professor) Tj ET
+BT /F3 8 Tf 0.580 0.620 0.680 rg 48.00 692.00 Td (Project Name: SecureAuth++   |   Architecture: Static React + TypeScript Web App + C++17 Reference) Tj ET
+BT /F2 8.5 Tf 0.820 0.480 0.020 rg 48.00 638.00 Td (01. OVERVIEW) Tj ET
+BT /F2 13.5 Tf 0.070 0.090 0.130 rg 48.00 623.00 Td (What This Website Does \(In Simple Words\)) Tj ET
+q 0.880 0.900 0.930 RG 0.8 w 48.00 616.00 m 564.00 616.00 l S Q
+BT /F1 9.8 Tf 0.180 0.210 0.260 rg 48.00 602.00 Td (This website is an interactive showcase and working security toolkit for our C++ project:) Tj ET
+BT /F1 9.8 Tf 0.180 0.210 0.260 rg 48.00 588.00 Td ('Development of a Secure User Authentication and Login Module Using C++'. Instead of only) Tj ET
+BT /F1 9.8 Tf 0.180 0.210 0.260 rg 48.00 574.00 Td (showing static source code on paper, the site lets anyone test real login security live in) Tj ET
+BT /F1 9.8 Tf 0.180 0.210 0.260 rg 48.00 560.00 Td (the browser, see each defense step visually, and download custom C++17 configuration) Tj ET
+BT /F1 9.8 Tf 0.180 0.210 0.260 rg 48.00 546.00 Td (headers.) Tj ET
+BT /F2 8.5 Tf 0.820 0.480 0.020 rg 48.00 520.00 Td (02. TOOLS & TECH STACK) Tj ET
+BT /F2 13.5 Tf 0.070 0.090 0.130 rg 48.00 505.00 Td (Tools & Technologies Used to Build the Site) Tj ET
+q 0.880 0.900 0.930 RG 0.8 w 48.00 498.00 m 564.00 498.00 l S Q
+q
+0.900 0.550 0.040 rg
+50.00 486.00 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 484.00 Td (React 19 + TypeScript) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 470.00 Td (Used to build all interactive sections \(login tester, registration vault, code tabs,) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 456.80 Td (and gallery\) as reusable components with strict type checking to prevent UI bugs.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 440.60 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 438.60 Td (Vite 8 \(Build Tool\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 424.60 Td (Compiles and bundles all TypeScript, React, CSS, and image assets into fast,) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 411.40 Td (lightweight static files \(HTML/JS/CSS\) inside the dist/ folder so it loads quickly) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 398.20 Td (anywhere.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 382.00 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 380.00 Td (Tailwind CSS v4) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 366.00 Td (Handles the dark obsidian \(#060709\) and warm amber \(#F59E0B\) layout, responsive grids,) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 352.80 Td (spacing, and typography \(Outfit, Plus Jakarta Sans, and JetBrains Mono\).) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 336.60 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 334.60 Td (Web Crypto API \(PBKDF2-SHA256\) & Browser localStorage) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 320.60 Td (Performs real cryptographic password hashing \(with random 16-byte salts and up to) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 307.40 Td (100,000+ rounds\) directly inside the browser. Accounts and audit logs are stored) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 294.20 Td (privately in localStorage with no backend server required.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 278.00 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 276.00 Td (HTML5 Canvas & Motion) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 262.00 Td (HTML5 <canvas> renders the interactive particle network animation in the top hero) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 248.80 Td (banner, while Motion adds smooth transitions to the 4-step walkthrough.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 232.60 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 230.60 Td (GitHub Actions & GitHub Pages) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 216.60 Td (Automatically installs npm dependencies, builds the production bundle \(npm run build\),) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 203.40 Td (and publishes the website online whenever changes are pushed to GitHub.) Tj ET
+q 0.880 0.900 0.930 RG 0.7 w 48.00 38.00 m 564.00 38.00 l S Q
+BT /F1 8 Tf 0.480 0.520 0.580 rg 48.00 24.00 Td (SecureAuth++  |  Student Presentation Summary) Tj ET
+BT /F1 8 Tf 0.480 0.520 0.580 rg 516.00 24.00 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5637 >>
+stream
+BT /F2 8.5 Tf 0.820 0.480 0.020 rg 48.00 732.00 Td (03. WEBSITE STRUCTURE) Tj ET
+BT /F2 13.5 Tf 0.070 0.090 0.130 rg 48.00 717.00 Td (How the Website Is Organized) Tj ET
+q 0.880 0.900 0.930 RG 0.8 w 48.00 710.00 m 564.00 710.00 l S Q
+q
+0.900 0.550 0.040 rg
+50.00 698.00 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 696.00 Td (1. Hero Banner & Capabilities Strip) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 682.00 Td (Introduces the C++ authentication module over a live interactive network canvas and) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 668.80 Td (links straight into the four core features.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 652.60 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 650.60 Td (2. Daily Security Toolkit \(4 Interactive Tabs\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 636.60 Td (User Login tests credentials and shows green 'Authenticated' or red 'Wrong Username or) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 623.40 Td (Password' \(with brute-force lockout\); Register creates salted accounts; C++ Config) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 610.20 Td (Builder exports a custom AuthConfig.hpp file; Activity Log tracks events with search) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 597.00 Td (and CSV export.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 580.80 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 578.80 Td (3. Visual 4-Step Walkthrough & Security Gallery) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 564.80 Td (Explains input cleaning, random salting, fixed-speed comparison, and auto-lockout in) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 551.60 Td (plain English alongside high-resolution visual frames.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 535.40 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 533.40 Td (4. C++ Source Code Explorer & Comparison Table) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 519.40 Td (Displays the modular C++17 files \(AuthManager.hpp, CryptoEngine.cpp, SecureBuffer.hpp,) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 506.20 Td (RateLimiter.cpp\) with plain summaries and a comparison against unsafe beginner login) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 493.00 Td (code.) Tj ET
+BT /F2 8.5 Tf 0.820 0.480 0.020 rg 48.00 466.80 Td (04. CORE C++ SECURITY DESIGN) Tj ET
+BT /F2 13.5 Tf 0.070 0.090 0.130 rg 48.00 451.80 Td (How the C++ Authentication Module Protects Passwords) Tj ET
+q 0.880 0.900 0.930 RG 0.8 w 48.00 444.80 m 564.00 444.80 l S Q
+q
+0.900 0.550 0.040 rg
+50.00 432.80 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 430.80 Td (Auto-Erasing Memory \(SecureBuffer.hpp\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 416.80 Td (Uses C++ RAII so passwords are never copied in memory and are immediately overwritten) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 403.60 Td (with zeros when verification finishes.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 387.40 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 385.40 Td (Random Salt + PBKDF2-SHA256 \(CryptoEngine.cpp\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 371.40 Td (Generates a unique 16-byte random salt per user and scrambles the password 100,000) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 358.20 Td (times so leaked hashes cannot be cracked with lookup tables.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 342.00 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 340.00 Td (Constant-Time Matching \(safeCompare\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 326.00 Td (Checks every byte of the hash equally using bitwise XOR instead of stopping on the) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 312.80 Td (first wrong letter, preventing timing attacks.) Tj ET
+q
+0.900 0.550 0.040 rg
+50.00 296.60 4.50 4.50 re f
+Q
+BT /F2 10 Tf 0.080 0.100 0.150 rg 61.00 294.60 Td (Brute-Force Lockout \(RateLimiter.cpp\)) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 280.60 Td (Counts wrong attempts per user with a monotonic clock \(steady_clock\) and blocks logins) Tj ET
+BT /F1 9.5 Tf 0.250 0.280 0.340 rg 61.00 267.40 Td (temporarily after 3 failed tries.) Tj ET
+BT /F2 8.5 Tf 0.820 0.480 0.020 rg 48.00 241.20 Td (05. QUICK EXPLANATION FOR YOUR PROFESSOR) Tj ET
+BT /F2 13.5 Tf 0.070 0.090 0.130 rg 48.00 226.20 Td (Ready-to-Use 3-Sentence Summary) Tj ET
+q 0.880 0.900 0.930 RG 0.8 w 48.00 219.20 m 564.00 219.20 l S Q
+q
+0.970 0.980 0.990 rg
+0.860 0.880 0.920 RG
+1 w
+48.00 101.20 516.00 114.00 re B
+Q
+q
+0.900 0.550 0.040 rg
+48.00 101.20 4.00 114.00 re f
+Q
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 197.20 Td ("Sir/Ma'am, this project demonstrates a secure C++17 login and authentication module) Tj ET
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 183.70 Td (built around four defenses: unique random salting with PBKDF2-SHA256 hashing, RAII) Tj ET
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 170.20 Td (memory wiping, constant-time byte comparison, and brute-force rate limiting.") Tj ET
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 152.70 Td ("To make it interactive and easy to test live, I built a web application using) Tj ET
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 139.20 Td (React, TypeScript, Tailwind CSS, and Vite. It uses the browser's built-in Web Crypto) Tj ET
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 125.70 Td (API for real PBKDF2 hashing and deploys automatically as a static site on GitHub) Tj ET
+BT /F1 9.5 Tf 0.140 0.170 0.220 rg 62.00 112.20 Td (Pages.") Tj ET
+q 0.880 0.900 0.930 RG 0.7 w 48.00 38.00 m 564.00 38.00 l S Q
+BT /F1 8 Tf 0.480 0.520 0.580 rg 48.00 24.00 Td (SecureAuth++  |  Student Presentation Summary) Tj ET
+BT /F1 8 Tf 0.480 0.520 0.580 rg 516.00 24.00 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000334 00000 n 
+0000000480 00000 n 
+0000005244 00000 n 
+0000005390 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+11079
+%%EOF

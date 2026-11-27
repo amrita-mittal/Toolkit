@@ -146,6 +146,13 @@ export function DailyToolkit() {
 
   const [vaultUser, setVaultUser] = useState('');
   const [vaultPass, setVaultPass] = useState('');
+  const [showRegisterPw, setShowRegisterPw] = useState(false);
+  const [registerFeedback, setRegisterFeedback] = useState<{
+    kind: 'error' | 'success';
+    title: string;
+    detail: string;
+    failedRules?: string[];
+  } | null>(null);
   const [selectedAccountId, setSelectedAccountId] = useState<string>('');
   const [verifyPass, setVerifyPass] = useState('');
   const [vaultStatus, setVaultStatus] = useState<{
@@ -353,14 +360,66 @@ export function DailyToolkit() {
     }
   };
 
+  const registerPasswordChecks = useMemo(
+    () => [
+      {
+        id: 'length',
+        label: `At least ${cppMinLength} characters (from C++ Config)`,
+        passed: vaultPass.length >= cppMinLength,
+      },
+      {
+        id: 'uppercase',
+        label: 'At least 1 uppercase letter (A–Z)',
+        passed: /[A-Z]/.test(vaultPass),
+      },
+      {
+        id: 'lowercase',
+        label: 'At least 1 lowercase letter (a–z)',
+        passed: /[a-z]/.test(vaultPass),
+      },
+      {
+        id: 'number',
+        label: 'At least 1 number (0–9)',
+        passed: /[0-9]/.test(vaultPass),
+      },
+      {
+        id: 'special',
+        label: 'At least 1 special character (!@#$%^&*...)',
+        passed: /[^A-Za-z0-9]/.test(vaultPass),
+      },
+    ],
+    [vaultPass, cppMinLength]
+  );
+
   const handleAddAccount = async (e: FormEvent) => {
     e.preventDefault();
     const user = vaultUser.trim();
-    if (!user || vaultPass.length < 6) {
-      setVaultStatus({
+    const failedRules = registerPasswordChecks
+      .filter((rule) => !rule.passed)
+      .map((rule) => rule.label);
+
+    if (!user || failedRules.length > 0) {
+      const missingUser = !user;
+      const errorTitle = missingUser && failedRules.length === 0
+        ? 'Username Required'
+        : 'Password Does Not Meet Security Requirements';
+      const errorDetail = missingUser
+        ? 'Please enter a username and satisfy all required password rules below.'
+        : `Account creation blocked. Fix ${failedRules.length} rule${failedRules.length === 1 ? '' : 's'} below before saving.`;
+
+      addLog(
+        'Registration Blocked',
+        user || '(empty username)',
+        'blocked',
+        missingUser
+          ? 'Missing username or password failed policy check.'
+          : `Password rejected (${failedRules.length} rule${failedRules.length === 1 ? '' : 's'} unmet).`
+      );
+      setRegisterFeedback({
         kind: 'error',
-        title: 'Check Your Input',
-        detail: 'Please enter a new username and a new password with at least 6 characters.',
+        title: errorTitle,
+        detail: errorDetail,
+        failedRules: missingUser ? ['Enter a non-empty username', ...failedRules] : failedRules,
       });
       return;
     }
@@ -391,6 +450,11 @@ export function DailyToolkit() {
         'success',
         `Saved with 16-byte random salt and ${cppRounds.toLocaleString()} PBKDF2 rounds.`
       );
+      setRegisterFeedback({
+        kind: 'success',
+        title: 'User Registered & Saved',
+        detail: `"${user}" passed all security checks and is saved locally with a unique salt.`,
+      });
       setVaultStatus({
         kind: 'success',
         title: 'User Registered & Saved',
@@ -844,11 +908,16 @@ inline constexpr std::size_t kSaltBytes        = 16; // 128-bit random salt
                 onSubmit={handleAddAccount}
                 className="rounded-2xl border border-white/[0.08] bg-[#0B0D12] p-6 space-y-4"
               >
-                <div className="flex items-center gap-2.5">
-                  <UserPlus className="h-5 w-5 text-amber-400" />
-                  <h3 className="font-display text-lg font-semibold text-[#F4F5F7]">
-                    Register
-                  </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <UserPlus className="h-5 w-5 text-amber-400" />
+                    <h3 className="font-display text-lg font-semibold text-[#F4F5F7]">
+                      Register
+                    </h3>
+                  </div>
+                  <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                    Min {cppMinLength} chars
+                  </span>
                 </div>
                 <div>
                   <label htmlFor="add-user" className="mb-1.5 block text-xs font-medium text-neutral-300">
@@ -858,7 +927,10 @@ inline constexpr std::size_t kSaltBytes        = 16; // 128-bit random salt
                     id="add-user"
                     type="text"
                     value={vaultUser}
-                    onChange={(e) => setVaultUser(e.target.value)}
+                    onChange={(e) => {
+                      setVaultUser(e.target.value);
+                      if (registerFeedback) setRegisterFeedback(null);
+                    }}
                     placeholder="Enter new username"
                     className="w-full rounded-lg border border-white/10 bg-[#060709] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
                   />
@@ -867,15 +939,100 @@ inline constexpr std::size_t kSaltBytes        = 16; // 128-bit random salt
                   <label htmlFor="add-pass" className="mb-1.5 block text-xs font-medium text-neutral-300">
                     New Password
                   </label>
-                  <input
-                    id="add-pass"
-                    type="password"
-                    value={vaultPass}
-                    onChange={(e) => setVaultPass(e.target.value)}
-                    placeholder="Enter new password (min 6 characters)"
-                    className="w-full rounded-lg border border-white/10 bg-[#060709] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
-                  />
+                  <div className="relative">
+                    <input
+                      id="add-pass"
+                      type={showRegisterPw ? 'text' : 'password'}
+                      value={vaultPass}
+                      onChange={(e) => {
+                        setVaultPass(e.target.value);
+                        if (registerFeedback) setRegisterFeedback(null);
+                      }}
+                      placeholder={`Min ${cppMinLength} chars, A-Z, a-z, 0-9, symbol`}
+                      className="w-full rounded-lg border border-white/10 bg-[#060709] px-3.5 py-2.5 pr-11 text-sm text-white placeholder:text-neutral-600 focus:border-amber-500 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      aria-label={showRegisterPw ? 'Hide password' : 'Show password'}
+                      onClick={() => setShowRegisterPw((p) => !p)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-white/5 hover:text-white"
+                    >
+                      {showRegisterPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+
+                  {/* Live Password Policy Requirements */}
+                  <ul className="mt-3 space-y-1.5 text-xs">
+                    {registerPasswordChecks.map((rule) => {
+                      const showErrorTint =
+                        !rule.passed && registerFeedback?.kind === 'error';
+                      return (
+                        <li
+                          key={rule.id}
+                          className={`flex items-center gap-2 ${
+                            rule.passed
+                              ? 'text-emerald-400'
+                              : showErrorTint
+                                ? 'text-rose-400'
+                                : 'text-neutral-400'
+                          }`}
+                        >
+                          {rule.passed ? (
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                          ) : (
+                            <ShieldAlert
+                              className={`h-3.5 w-3.5 shrink-0 ${
+                                showErrorTint ? 'text-rose-400' : 'text-neutral-500'
+                              }`}
+                            />
+                          )}
+                          <span>{rule.label}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
+
+                {registerFeedback && (
+                  <div
+                    role="alert"
+                    className={`rounded-xl border p-4 ${
+                      registerFeedback.kind === 'error'
+                        ? 'border-rose-500/60 bg-rose-500/15'
+                        : 'border-emerald-500/50 bg-emerald-500/15'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      {registerFeedback.kind === 'error' ? (
+                        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+                      ) : (
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                      )}
+                      <div>
+                        <p
+                          className={`text-sm font-semibold ${
+                            registerFeedback.kind === 'error'
+                              ? 'text-rose-300'
+                              : 'text-emerald-300'
+                          }`}
+                        >
+                          {registerFeedback.title}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-neutral-200">
+                          {registerFeedback.detail}
+                        </p>
+                        {registerFeedback.failedRules && registerFeedback.failedRules.length > 0 && (
+                          <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-rose-200">
+                            {registerFeedback.failedRules.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={isBusy}
@@ -988,11 +1145,23 @@ inline constexpr std::size_t kSaltBytes        = 16; // 128-bit random salt
                           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                         ) : vaultStatus.kind === 'locked' ? (
                           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+                        ) : vaultStatus.kind === 'error' ? (
+                          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
                         ) : (
                           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-neutral-300" />
                         )}
                         <div>
-                          <p className="text-sm font-semibold text-white">{vaultStatus.title}</p>
+                          <p
+                            className={`text-sm font-semibold ${
+                              vaultStatus.kind === 'error'
+                                ? 'text-rose-300'
+                                : vaultStatus.kind === 'success'
+                                  ? 'text-emerald-300'
+                                  : 'text-white'
+                            }`}
+                          >
+                            {vaultStatus.title}
+                          </p>
                           <p className="mt-1 text-xs leading-relaxed text-neutral-300">
                             {vaultStatus.detail}
                           </p>
