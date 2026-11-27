@@ -1,3 +1,8 @@
+import heroTerminalImg from '../assets/images/hero_cpp_auth_terminal_1795669595677.jpg';
+import loginKeypadImg from '../assets/images/login_gate_keypad_1795669596171.jpg';
+import saltVaultImg from '../assets/images/password_salt_vault_1795669595818.jpg';
+import lockoutConsoleImg from '../assets/images/lockout_shield_console_1795669597713.jpg';
+
 export interface CppSourceFile {
   id: string;
   filename: string;
@@ -35,7 +40,7 @@ export interface VisualShowcaseItem {
   aspectClass: string;
 }
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_cpp_auth_terminal_1795669595677.jpg';
+export const HERO_IMAGE_PATH = heroTerminalImg;
 
 export const FLOW_STAGES: FlowStage[] = [
   {
@@ -91,7 +96,7 @@ export const VISUAL_SHOWCASE_ITEMS: VisualShowcaseItem[] = [
     caption:
       'Clean C++ login verification functions check credentials safely before granting access.',
     metadata: 'Layer 01 · C++ Login Logic',
-    imageSrc: '/src/assets/images/hero_cpp_auth_terminal_1795669595677.jpg',
+    imageSrc: heroTerminalImg,
     alt: 'Developer workstation monitor showing C++ authentication code and an amber security padlock shield',
     aspectClass: 'lg:col-span-2 lg:row-span-2',
   },
@@ -101,7 +106,7 @@ export const VISUAL_SHOWCASE_ITEMS: VisualShowcaseItem[] = [
     caption:
       'Every login check runs at fixed speed so attackers cannot guess passwords from response timing.',
     metadata: 'Layer 02 · Login Verification',
-    imageSrc: '/src/assets/images/login_gate_keypad_1795669596171.jpg',
+    imageSrc: loginKeypadImg,
     alt: 'Matte-black security access terminal with glowing warm amber verification ring and steel keypad',
     aspectClass: 'lg:col-span-1',
   },
@@ -111,7 +116,7 @@ export const VISUAL_SHOWCASE_ITEMS: VisualShowcaseItem[] = [
     caption:
       'Every password is mixed with a unique random salt and scrambled 100,000 times before storage.',
     metadata: 'Layer 03 · Password Protection',
-    imageSrc: '/src/assets/images/password_salt_vault_1795669595818.jpg',
+    imageSrc: saltVaultImg,
     alt: 'Brushed gold digital security key locking into a dark gunmetal vault mechanism',
     aspectClass: 'lg:col-span-1',
   },
@@ -121,7 +126,7 @@ export const VISUAL_SHOWCASE_ITEMS: VisualShowcaseItem[] = [
     caption:
       'Locks repeated wrong attempts automatically and records every sign-in event locally.',
     metadata: 'Layer 04 · Attack Prevention',
-    imageSrc: '/src/assets/images/lockout_shield_console_1795669597713.jpg',
+    imageSrc: lockoutConsoleImg,
     alt: 'Dark aluminum laptop with a metallic USB security key inserted and glowing amber shield on screen',
     aspectClass: 'lg:col-span-2',
   },
